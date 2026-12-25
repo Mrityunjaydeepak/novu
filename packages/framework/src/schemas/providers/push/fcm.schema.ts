@@ -144,6 +144,53 @@ const fcmOutputSchema = {
         },
       },
     },
+    fcmOptions: {
+      description:
+        'Options for features provided by the FCM SDK, applied to all platforms. See https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages#FcmOptions',
+      type: 'object',
+      properties: {
+        analyticsLabel: {
+          description: "Label associated with the message's analytics data.",
+          type: 'string',
+        },
+      },
+      additionalProperties: true,
+    },
+    webpush: {
+      description:
+        'Webpush protocol options. See https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages#WebpushConfig',
+      type: 'object',
+      properties: {
+        headers: { type: 'object', additionalProperties: { type: 'string' } },
+        data: { type: 'object', additionalProperties: { type: 'string' } },
+        notification: {
+          description: 'Web Notification API options, such as icon, badge and tag.',
+          type: 'object',
+          additionalProperties: true,
+        },
+        fcmOptions: {
+          type: 'object',
+          properties: {
+            link: { description: 'HTTPS URL to open when the user clicks the notification.', type: 'string' },
+            analyticsLabel: { type: 'string' },
+          },
+          additionalProperties: true,
+        },
+      },
+      additionalProperties: true,
+    },
+    android: {
+      description:
+        'Android specific options. See https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages#AndroidConfig',
+      type: 'object',
+      additionalProperties: true,
+    },
+    apns: {
+      description:
+        'Apple Push Notification Service specific options. See https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages#ApnsConfig',
+      type: 'object',
+      additionalProperties: true,
+    },
   },
   required: [],
   additionalProperties: true,

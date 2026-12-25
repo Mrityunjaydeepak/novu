@@ -951,4 +951,25 @@ describe('FcmPushProvider', () => {
       expect(provider.isTokenInvalid(message)).toBe(false);
     });
   });
+
+  test('forwards webpush and fcmOptions from bridge provider data to Firebase', async () => {
+    const webpush = {
+      notification: { icon: 'https://example.com/icon.png' },
+      fcmOptions: { link: 'https://example.com/chat/123' },
+    };
+
+    await provider.sendMessage(
+      {
+        title: 'Test',
+        content: 'Test push',
+        target: ['tester'],
+        payload: {},
+        subscriber,
+        step,
+      },
+      { webpush, fcmOptions: { analyticsLabel: 'chat' } }
+    );
+
+    expect(spy).toHaveBeenCalledWith(expect.objectContaining({ webpush, fcmOptions: { analyticsLabel: 'chat' } }));
+  });
 });
