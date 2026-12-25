@@ -1,5 +1,5 @@
 import { AuthenticatedCommand, IsValidLocale } from '@novu/application-generic';
-import { IsArray, IsBoolean, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsArray, IsBoolean, IsNotEmpty, IsOptional } from 'class-validator';
 
 export class UpdateOrganizationSettingsCommand extends AuthenticatedCommand {
   @IsNotEmpty()
@@ -15,6 +15,6 @@ export class UpdateOrganizationSettingsCommand extends AuthenticatedCommand {
 
   @IsOptional()
   @IsArray()
-  @IsString({ each: true })
+  @IsValidLocale({ each: true })
   targetLocales?: string[];
 }
